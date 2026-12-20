@@ -6,6 +6,11 @@ name: tests
 on:
   push:
   pull_request:
+  # Relance a la main. Un job qu'aucun runner heberge n'a pris laisse le badge
+  # rouge sans qu'aucun test ait tourne, et GitHub refuse de relancer un run
+  # de plus de 30 jours : sans ce declencheur, il faudrait un commit pour
+  # obtenir un run frais.
+  workflow_dispatch:
 
 permissions:
   contents: read
