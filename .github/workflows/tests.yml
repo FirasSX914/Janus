@@ -19,16 +19,17 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     strategy:
-      # Les deux bornes de ce que le paquet declare supporter. Un echec sur
-      # l'une ne doit pas masquer l'etat de l'autre.
+      # Chaque version que le paquet declare supporter (classifiers de
+      # pyproject.toml, badge du README). Un echec sur l'une ne doit pas
+      # masquer l'etat des autres.
       fail-fast: false
       matrix:
-        python-version: ["3.10", "3.13"]
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
